@@ -1,7 +1,7 @@
 
 """
 Dados do Brasileirão
-Atualizado em 27/11/2026.
+Atualizado em 28/11/2026.
 """
 TABELA = {
     "Flamengo":      dict(pts=80, j=36, gp=74, gc=31),
@@ -9,7 +9,7 @@ TABELA = {
     "Cruzeiro":      dict(pts=69, j=37, gp=60, gc=50),
     "Fluminense":    dict(pts=63, j=37, gp=57, gc=43),
     "Athletico-PR":  dict(pts=57, j=36, gp=56, gc=47),
-    "Bahia":         dict(pts=54, j=36, gp=50, gc=46),
+    "Bahia":         dict(pts=57, j=37, gp=52, gc=47),
     "Atlético-MG":   dict(pts=52, j=36, gp=45, gc=41),
     "Bragantino":    dict(pts=50, j=36, gp=46, gc=41),
     "Santos":        dict(pts=50, j=36, gp=51, gc=51),
@@ -17,7 +17,7 @@ TABELA = {
     "São Paulo":     dict(pts=48, j=37, gp=43, gc=42),
     "Coritiba":      dict(pts=45, j=36, gp=41, gc=52),
     "Vitória":       dict(pts=44, j=36, gp=42, gc=54),
-    "Botafogo":      dict(pts=43, j=36, gp=47, gc=58),
+    "Botafogo":      dict(pts=43, j=37, gp=48, gc=60),
     "Corinthians":   dict(pts=41, j=36, gp=41, gc=43),
     "Grêmio":        dict(pts=41, j=36, gp=40, gc=47),
     "Mirassol":      dict(pts=41, j=36, gp=39, gc=49),
@@ -39,7 +39,7 @@ CASA = {
     "Vasco": (30, 27, 25),
     "Grêmio": (30, 27, 21),
     "Bahia": (30, 26, 20),
-    "Botafogo": (28, 28, 23),
+    "Botafogo": (28, 29, 25),
     "Mirassol": (28, 24, 22),
     "Corinthians": (25, 22, 17),
     "Santos": (25, 23, 23),
@@ -54,7 +54,7 @@ FORA = {
     "Palmeiras": (31, 27, 17),
     "Cruzeiro": (32, 28, 31),
     "Santos": (25, 28, 28),
-    "Bahia": (24, 24, 26),
+    "Bahia": (27, 26, 27),
     "Athletico-PR": (22, 24, 27),
     "Coritiba": (22, 19, 30),
     "Fluminense": (21, 25, 25),
@@ -87,17 +87,16 @@ ULT10 = {
     "Vitória": (12, 17, 17),
     "Athletico-PR": (12, 18, 19),
     "São Paulo": (15, 12, 10),
-    "Bahia": (11, 10, 14),
-    "Botafogo": (11, 9, 17),
+    "Bahia": (11, 10, 13),
+    "Botafogo": (8, 6, 17),
     "Corinthians": (9, 14, 16),
     "Remo": (9, 11, 19),
     "Coritiba": (8, 7, 17),
     "Chapecoense": (6, 8, 21),
 }
-# Jogos restantes a partir de 28/11/2026
+# Jogos restantes a partir de 29/11/2026
 JOGOS = [
     # 37ª rodada
-    ("Botafogo", "Bahia"),               # 28/11
     ("Coritiba", "Flamengo"),            # 29/11
     ("Vitória", "Santos"),               # 29/11
     ("Corinthians", "Grêmio"),           # 29/11
@@ -132,7 +131,7 @@ VITORIAS = {
     "Cruzeiro": 22,
     "Fluminense": 18,
     "Athletico-PR": 16,
-    "Bahia": 14,
+    "Bahia": 15,
     "Atlético-MG": 14,
     "Bragantino": 14,
     "Santos": 13,

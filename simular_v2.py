@@ -32,7 +32,7 @@ ALVO = ["Internacional", "Corinthians", "Grêmio", "Mirassol", "Botafogo"]
 # (mandante, visitante, estágio)  estágio 1 = restante da 36ª, 2 = 37ª, 3 = 38ª
 RESTANTES = [
     
-    ("Botafogo", "Bahia", 2), ("Coritiba", "Flamengo", 2), ("Vitória", "Santos", 2),
+    ("Coritiba", "Flamengo", 2), ("Vitória", "Santos", 2),
     ("Corinthians", "Grêmio", 2), ("Mirassol", "Athletico-PR", 2), ("Internacional", "Bragantino", 2),
     ("Atlético-MG", "Vasco", 2),
     ("Flamengo", "Chapecoense", 3), ("Vasco", "Vitória", 3), ("Santos", "Botafogo", 3),

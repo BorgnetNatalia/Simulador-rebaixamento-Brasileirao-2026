@@ -7,9 +7,9 @@ Camadas (cada uma pode ser ligada/desligada para medir sua contribuição):
   3. Gols ~ Conway-Maxwell-Poisson (subdispersão) com dependência de Dixon-Coles (placares baixos).
   4. Incentivos ENDÓGENOS: em cada rodada simulada, um clube "sem nada a disputar" (a faixa de posições
      matematicamente possível não cruza nenhuma fronteira: título, G4, Libertadores, Sul-Americana, Z4)
-     joga com menos intensidade. Rodízio do Palmeiras (finais da Libertadores e da Copa do Brasil).
-  5. Nº de vagas na Libertadores via tabela = variável aleatória (final da Libertadores 28/11 e
-     rebaixamento do Grêmio, finalista da Copa do Brasil, que perde a vaga se cair).
+     joga com menos intensidade. Rodízio do Palmeiras na 38ª (final da Copa do Brasil em 6/12 e Intercontinental em 9/12).
+  5. Nº de vagas na Libertadores via tabela: 7, porque o Palmeiras foi campeão da Libertadores em 28/11 e a vaga
+     dele pelo Brasileirão passa para o 7º; mais uma se o Grêmio, finalista da Copa do Brasil, cair e perder a vaga.
   6. Critérios de desempate do regulamento: pontos, vitórias, saldo, gols pró, confronto direto
      (empate entre 2 clubes), sorteio (cartões não modelados).
   7. DESESPERO (opcional): antes de cada rodada simulada, cada clube tem
@@ -40,7 +40,7 @@ RESTANTES = [
     ("Remo", "Corinthians", 3), ("Grêmio", "Mirassol", 3), ("Athletico-PR", "São Paulo", 3),
     ("Bahia", "Atlético-MG", 3),
 ]
-ROT_JOGOS = {("Chapecoense", "Palmeiras"), ("Palmeiras", "Coritiba")}   # rodízio: finais da Libertadores/Copa
+ROT_JOGOS = {("Chapecoense", "Palmeiras"), ("Palmeiras", "Coritiba")}   # rodízio: final da Copa do Brasil (6/12) e Intercontinental (9/12)
 M = len(RESTANTES)
 H_ = np.array([IDX[a] for a, _, _ in RESTANTES]); A_ = np.array([IDX[b] for _, b, _ in RESTANTES])
 ST_ = np.array([s for _, _, s in RESTANTES])
@@ -85,7 +85,7 @@ class Cfg:
     jump_prob: float = 0.0; jump_sd: float = 0.08
     incentivos: bool = True; delta_a: float = 0.06; delta_d: float = 0.06; delta_sd: float = 0.04
     rodizio: float = 0.10; rodizio_sd: float = 0.05
-    p_lib: float = 0.5; p_regra: float = 0.9      # P(Palmeiras campeão da Libertadores); P(regra Conmebol vale p/ Grêmio)
+    p_lib: float = 1.0; p_regra: float = 0.9      # Palmeiras campeão da Libertadores (confirmado em 28/11); P(regra Conmebol vale p/ Grêmio)
     confronto_direto: bool = True
     # --- desespero: "nao" | "A" (a priori) | "B" (calibrado, principal) | "B_sem_interacao" | "B_goleada"
     desespero: str = "nao"
@@ -267,7 +267,7 @@ def rodar_chunk(cfg: Cfg, N, seed, guardar=True):
         gaps_reg = np.zeros((N, 3, NT), np.int8); resn = np.full((N, 3, NT), -1, np.int8)
     reac = np.zeros(NT)
     if cfg.reacao_time: reac[IDX[cfg.reacao_time]] = cfg.reacao
-    p_i = rng.beta(20 * cfg.p_lib, 20 * (1 - cfg.p_lib), N)             # P(Palmeiras campeão da Libertadores) incerta
+    p_i = rng.beta(20 * cfg.p_lib, 20 * (1 - cfg.p_lib), N) if 0 < cfg.p_lib < 1 else np.full(N, cfg.p_lib)   # 1,0 = título confirmado
     x_lib = rng.random(N) < p_i
     resultados = np.zeros((N, M), np.int8); vivos_est = []
     S_med = np.zeros((3, NT)); T_med = np.zeros((3, NT))
@@ -292,10 +292,10 @@ def rodar_chunk(cfg: Cfg, N, seed, guardar=True):
         if cfg.incentivos:
             rem = REM[s - 1]
             base_t = [1, 4, 16]
-            if s < 3: conj = base_t + [6, 7, 8, 12, 13, 14]; vivo = incentivos(pts, w, rem, conj)   # resultado da Libertadores ainda incerto
-            else:
-                v_a = incentivos(pts, w, rem, base_t + [6, 7, 12, 13]); v_b = incentivos(pts, w, rem, base_t + [7, 8, 13, 14])
-                vivo = np.where(x_lib[:, None], v_b, v_a)
+            # vagas pela tabela: Libertadores até o 7º ou 8º e Sul-Americana até o 13º ou 14º com o título do Palmeiras
+            # (o 8º e o 14º dependem da queda do Grêmio); sem o título seriam 6/7 e 12/13
+            v_b = incentivos(pts, w, rem, base_t + [7, 8, 13, 14])
+            vivo = v_b if x_lib.all() else np.where(x_lib[:, None], v_b, incentivos(pts, w, rem, base_t + [6, 7, 12, 13]))
             vivos_est.append(vivo)
         else:
             vivo = np.ones((N, NT), bool)

@@ -153,7 +153,7 @@ SENS_SEM = [("incentivos: δ = 0 (sem 'jogo morto')", dict(incentivos=False)),
             ("incentivos: δ dobrado (0,12)", dict(delta_a=0.12, delta_d=0.12, delta_sd=0.06))]
 SENS = [("central", {})] + (SENS_DES if USAR_DESESPERO else SENS_SEM) + [
         ("rodízio do Palmeiras = 0", dict(rodizio=0.0, rodizio_sd=0.0)), ("rodízio do Palmeiras = 0,25", dict(rodizio=0.25, rodizio_sd=0.08)),
-        ("regra Conmebol vale p/ Grêmio: 0%", dict(p_regra=0.0)), ("Palmeiras campeão Libertadores: 25%", dict(p_lib=0.25)), ("Palmeiras campeão Libertadores: 75%", dict(p_lib=0.75)),
+        ("regra Conmebol vale p/ Grêmio: 0%", dict(p_regra=0.0)),
         ("gols Poisson (ν=1,0)", dict(nu=1.0)), ("subdispersão forte (ν=1,5)", dict(nu=1.5)),
         ("encolhimento fraco (τ=0,35)", dict(tau=0.35)), ("encolhimento forte (τ=0,12)", dict(tau=0.12)),
         ("forma quase estática (σ=0,005)", dict(sigma=0.005)), ("forma muito volátil (σ=0,06)", dict(sigma=0.06)),

@@ -125,7 +125,7 @@ for k, (h, v, st) in enumerate(RESTANTES):
 impacto.sort(key=lambda x: -x[2]); R["impacto"] = impacto[:12]
 R["cenarios_proximo"] = {t: {} for t in ALVO}
 prox = {"Internacional": "Internacional x Bragantino", "Grêmio": "Corinthians x Grêmio", "Mirassol": "Mirassol x Athletico-PR",
-        "Corinthians": "Corinthians x Grêmio", "Vitória": "Vitória x Santos", "Botafogo": "Botafogo x Bahia"}
+        "Corinthians": "Corinthians x Grêmio","Botafogo": "Santos x Botafogo"}
 prox = {t: j for t, j in prox.items() if t in ALVO}
 for t, jogo in prox.items():
     k = idj[jogo]; casa = RESTANTES[k][0] == t
